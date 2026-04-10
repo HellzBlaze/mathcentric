@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MathCentric • Learn Math Beautifully</title>
+  <title>MathCentric • Learn Math Beautifully (Grades 1-12)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -11,6 +11,7 @@
     body { font-family: 'Segoe UI', system-ui, sans-serif; }
     .math { font-size: 1.1em; }
     .card-hover:hover { transform: translateY(-8px); transition: all 0.3s ease; }
+    .level-badge { font-size: 0.75rem; padding: 2px 10px; border-radius: 9999px; }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -34,63 +35,164 @@
   <!-- Hero Section -->
   <section id="home" class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-24">
     <div class="max-w-5xl mx-auto px-6 text-center">
-      <h1 class="text-6xl font-bold mb-6">Welcome to MathCentric</h1>
-      <p class="text-2xl mb-10 text-indigo-100">Making Mathematics Clear, Fun, and Accessible for Everyone</p>
-      <a href="#topics" 
-         class="inline-block bg-white text-indigo-700 font-semibold text-xl px-10 py-4 rounded-full hover:bg-indigo-100 transition shadow-lg">
-        Start Learning Now
+      <h1 class="text-6xl font-bold mb-6">MathCentric</h1>
+      <p class="text-2xl mb-10 text-indigo-100">Mathematics made clear & fun for Grades 1 to 12<br>(NCERT / CBSE aligned • Works for other curricula too)</p>
+      <a href="#topics" class="inline-block bg-white text-indigo-700 font-semibold text-xl px-10 py-4 rounded-full hover:bg-indigo-100 transition shadow-lg">
+        Browse All Topics
       </a>
     </div>
   </section>
 
   <!-- Topics Section -->
   <section id="topics" class="max-w-7xl mx-auto px-6 py-20">
-    <h2 class="text-4xl font-bold text-center mb-12">Explore Topics</h2>
-    
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      <!-- Algebra -->
-      <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
-        <div class="h-2 bg-gradient-to-r from-pink-500 to-rose-500"></div>
-        <div class="p-8">
-          <i class="fas fa-square-root-alt text-5xl text-pink-500 mb-4"></i>
-          <h3 class="text-2xl font-bold mb-3">Algebra</h3>
-          <p class="text-gray-600 mb-6">Equations, inequalities, polynomials, and functions</p>
-          <button onclick="showLesson('algebra')" 
-                  class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-xl font-medium transition">
-            Start Algebra →
-          </button>
+    <h2 class="text-4xl font-bold text-center mb-4">Topics for Grades 1–12</h2>
+    <p class="text-center text-gray-600 mb-12">Click any card to explore a short interactive lesson</p>
+
+    <!-- Primary Level -->
+    <div class="mb-16">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="level-badge bg-amber-100 text-amber-700">Grades 1–5</span>
+        <h3 class="text-3xl font-semibold">Primary Mathematics</h3>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+          <div class="p-6">
+            <i class="fas fa-sort-numeric-up text-4xl text-amber-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Numbers & Counting</h4>
+            <p class="text-sm text-gray-600">Counting, place value, addition & subtraction (Classes 1–4)</p>
+            <button onclick="showLesson('numbers')" class="mt-4 w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-pink-400 to-rose-500"></div>
+          <div class="p-6">
+            <i class="fas fa-shapes text-4xl text-pink-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Shapes & Patterns</h4>
+            <p class="text-sm text-gray-600">Basic geometry, patterns, symmetry (Classes 1–5)</p>
+            <button onclick="showLesson('shapes')" class="mt-4 w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+          <div class="p-6">
+            <i class="fas fa-fraction text-4xl text-emerald-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Fractions & Decimals</h4>
+            <p class="text-sm text-gray-600">Understanding parts, decimals, operations (Classes 4–6)</p>
+            <button onclick="showLesson('fractions')" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-purple-400 to-violet-500"></div>
+          <div class="p-6">
+            <i class="fas fa-ruler-combined text-4xl text-purple-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Measurement & Money</h4>
+            <p class="text-sm text-gray-600">Length, weight, time, money (Classes 2–5)</p>
+            <button onclick="showLesson('measurement')" class="mt-4 w-full bg-purple-500 hover:bg-purple-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
         </div>
       </div>
+    </div>
 
-      <!-- Geometry -->
-      <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
-        <div class="h-2 bg-gradient-to-r from-blue-500 to-cyan-500"></div>
-        <div class="p-8">
-          <i class="fas fa-draw-polygon text-5xl text-blue-500 mb-4"></i>
-          <h3 class="text-2xl font-bold mb-3">Geometry</h3>
-          <p class="text-gray-600 mb-6">Shapes, angles, triangles, circles & proofs</p>
-          <button onclick="showLesson('geometry')" 
-                  class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl font-medium transition">
-            Explore Geometry →
-          </button>
+    <!-- Middle Level -->
+    <div class="mb-16">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="level-badge bg-blue-100 text-blue-700">Grades 6–8</span>
+        <h3 class="text-3xl font-semibold">Middle School Mathematics</h3>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-blue-500 to-cyan-500"></div>
+          <div class="p-6">
+            <i class="fas fa-percentage text-4xl text-blue-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Ratio, Proportion & Percentages</h4>
+            <p class="text-sm text-gray-600">Comparing quantities, unitary method (Classes 6–8)</p>
+            <button onclick="showLesson('ratio')" class="mt-4 w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+          <div class="p-6">
+            <i class="fas fa-square-root-alt text-4xl text-indigo-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Basic Algebra</h4>
+            <p class="text-sm text-gray-600">Variables, equations, expressions (Classes 6–8)</p>
+            <button onclick="showLesson('algebra')" class="mt-4 w-full bg-indigo-500 hover:bg-indigo-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-cyan-500 to-teal-500"></div>
+          <div class="p-6">
+            <i class="fas fa-chart-bar text-4xl text-cyan-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Data Handling</h4>
+            <p class="text-sm text-gray-600">Graphs, mean, median, mode (Classes 6–8)</p>
+            <button onclick="showLesson('data')" class="mt-4 w-full bg-cyan-500 hover:bg-cyan-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-rose-500 to-pink-500"></div>
+          <div class="p-6">
+            <i class="fas fa-draw-polygon text-4xl text-rose-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Geometry Basics</h4>
+            <p class="text-sm text-gray-600">Lines, angles, triangles, congruence (Classes 6–8)</p>
+            <button onclick="showLesson('geometry')" class="mt-4 w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
         </div>
       </div>
+    </div>
 
-      <!-- Calculus -->
-      <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
-        <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
-        <div class="p-8">
-          <i class="fas fa-chart-line text-5xl text-emerald-500 mb-4"></i>
-          <h3 class="text-2xl font-bold mb-3">Calculus</h3>
-          <p class="text-gray-600 mb-6">Limits, derivatives, integrals & applications</p>
-          <button onclick="showLesson('calculus')" 
-                  class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium transition">
-            Begin Calculus →
-          </button>
+    <!-- Secondary & Senior Level -->
+    <div>
+      <div class="flex items-center gap-3 mb-6">
+        <span class="level-badge bg-emerald-100 text-emerald-700">Grades 9–12</span>
+        <h3 class="text-3xl font-semibold">Secondary & Senior Secondary</h3>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+          <div class="p-6">
+            <i class="fas fa-chart-line text-4xl text-emerald-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Advanced Algebra & Polynomials</h4>
+            <p class="text-sm text-gray-600">Quadratics, polynomials, progressions (Classes 9–11)</p>
+            <button onclick="showLesson('advanced-algebra')" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-violet-500 to-purple-500"></div>
+          <div class="p-6">
+            <i class="fas fa-triangle text-4xl text-violet-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Coordinate Geometry & Trigonometry</h4>
+            <p class="text-sm text-gray-600">Lines, circles, trig ratios & identities (Classes 9–12)</p>
+            <button onclick="showLesson('trig')" class="mt-4 w-full bg-violet-500 hover:bg-violet-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-teal-500 to-cyan-500"></div>
+          <div class="p-6">
+            <i class="fas fa-calculator text-4xl text-teal-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Calculus Basics</h4>
+            <p class="text-sm text-gray-600">Limits, derivatives, integrals (Class 11–12)</p>
+            <button onclick="showLesson('calculus')" class="mt-4 w-full bg-teal-500 hover:bg-teal-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+          <div class="h-2 bg-gradient-to-r from-orange-500 to-red-500"></div>
+          <div class="p-6">
+            <i class="fas fa-dice text-4xl text-orange-500 mb-3"></i>
+            <h4 class="text-xl font-bold mb-2">Probability & Statistics</h4>
+            <p class="text-sm text-gray-600">Events, distributions, data analysis (Classes 9–12)</p>
+            <button onclick="showLesson('probability')" class="mt-4 w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl text-sm font-medium">Learn →</button>
+          </div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -105,126 +207,121 @@
     </div>
   </div>
 
-  <!-- Practice Section -->
+  <!-- Quick Practice Section -->
   <section id="practice" class="bg-gray-100 py-20">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-12">Quick Practice</h2>
       <div class="grid md:grid-cols-2 gap-10">
+        <!-- Practice cards remain the same as before -->
         <div class="bg-white p-10 rounded-3xl shadow">
           <h3 class="text-2xl font-semibold mb-6">Solve: Quadratic Equation</h3>
           <p class="math text-2xl mb-8">Solve for \( x \): \( x^2 - 5x + 6 = 0 \)</p>
-          <input id="answer1" type="text" placeholder="x = ..." 
-                 class="w-full border-2 border-gray-300 rounded-xl px-6 py-4 text-xl focus:outline-none focus:border-indigo-500">
-          <button onclick="checkAnswer(1)" 
-                  class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-medium">
-            Check Answer
-          </button>
+          <input id="answer1" type="text" placeholder="x = ..." class="w-full border-2 border-gray-300 rounded-xl px-6 py-4 text-xl focus:outline-none focus:border-indigo-500">
+          <button onclick="checkAnswer(1)" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-medium">Check Answer</button>
           <p id="feedback1" class="mt-4 text-center font-medium"></p>
         </div>
 
         <div class="bg-white p-10 rounded-3xl shadow">
           <h3 class="text-2xl font-semibold mb-6">What is the value of π?</h3>
           <p class="math text-2xl mb-8">Approximate to 4 decimal places</p>
-          <input id="answer2" type="text" placeholder="3.1416" 
-                 class="w-full border-2 border-gray-300 rounded-xl px-6 py-4 text-xl focus:outline-none focus:border-indigo-500">
-          <button onclick="checkAnswer(2)" 
-                  class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-medium">
-            Check Answer
-          </button>
+          <input id="answer2" type="text" placeholder="3.1416" class="w-full border-2 border-gray-300 rounded-xl px-6 py-4 text-xl focus:outline-none focus:border-indigo-500">
+          <button onclick="checkAnswer(2)" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-medium">Check Answer</button>
           <p id="feedback2" class="mt-4 text-center font-medium"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="max-w-7xl mx-auto px-6 py-20">
-    <div class="text-center">
-      <h2 class="text-4xl font-bold mb-6">About MathCentric</h2>
-      <p class="max-w-2xl mx-auto text-lg text-gray-600">
-        MathCentric is a free, interactive platform designed to make learning mathematics enjoyable and effective. 
-        Whether you're a student preparing for exams or someone who wants to rediscover the joy of math, 
-        we're here to help you every step of the way.
-      </p>
-    </div>
+  <!-- About -->
+  <section id="about" class="max-w-7xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold mb-6">About MathCentric</h2>
+    <p class="max-w-2xl mx-auto text-lg text-gray-600">
+      A free learning platform specially made for CBSE / NCERT students (Grades 1–12). 
+      Short, clear explanations with examples. Perfect for school exams, concept revision, or self-study.
+    </p>
   </section>
 
   <!-- Footer -->
   <footer class="bg-gray-900 text-white py-12">
     <div class="max-w-7xl mx-auto px-6 text-center">
-      <p class="text-2xl mb-4">Made with ❤️ for curious minds who love math</p>
+      <p class="text-2xl mb-4">Made with ❤️ for students who want to love math</p>
       <p class="text-gray-400">© 2026 MathCentric • Hosted on GitHub Pages</p>
     </div>
   </footer>
 
   <script>
-    // MathJax configuration
-    MathJax = {
-      tex: { inlineMath: [['\( ', ' \)'], ['\\(', '\\)']] }
-    };
+    MathJax = { tex: { inlineMath: [['\( ', ' \)'], ['\\(', '\\)']] } };
 
     function showLesson(topic) {
       const modal = document.getElementById('lessonModal');
       const title = document.getElementById('modalTitle');
       const content = document.getElementById('modalContent');
-
       modal.classList.remove('hidden');
 
-      if (topic === 'algebra') {
-        title.textContent = "Algebra Basics";
-        content.innerHTML = `
-          <h3 class="text-2xl font-bold mb-6">What is an Equation?</h3>
-          <p class="mb-6">An equation is a mathematical statement that two expressions are equal.</p>
-          <div class="bg-gray-100 p-6 rounded-2xl my-8">
-            <p class="math">Example: \\( 2x + 3 = 11 \\)</p>
-          </div>
-          <p class="mb-6">To solve, subtract 3 from both sides:</p>
-          <p class="math mb-6">\\( 2x = 8 \\)</p>
-          <p class="mb-6">Then divide by 2:</p>
-          <p class="math text-2xl font-bold text-emerald-600">\\( x = 4 \\)</p>
-          
-          <h3 class="text-2xl font-bold mt-12 mb-6">Try this yourself</h3>
-          <p class="math">Solve: \\( 3x - 7 = 14 \\)</p>
-        `;
-      } 
-      else if (topic === 'geometry') {
-        title.textContent = "Geometry - Triangles";
-        content.innerHTML = `
-          <p class="mb-8">The sum of interior angles in any triangle is <span class="font-bold">180°</span>.</p>
-          <div class="grid grid-cols-3 gap-6 my-10">
-            <div class="text-center">
-              <p class="text-5xl">60°</p>
-              <p>Angle A</p>
-            </div>
-            <div class="text-center">
-              <p class="text-5xl">70°</p>
-              <p>Angle B</p>
-            </div>
-            <div class="text-center">
-              <p class="text-5xl font-bold text-emerald-600">50°</p>
-              <p>Angle C</p>
-            </div>
-          </div>
-          <p class="text-center text-xl font-medium">60° + 70° + 50° = 180° ✅</p>
-        `;
-      } 
-      else if (topic === 'calculus') {
-        title.textContent = "Introduction to Derivatives";
-        content.innerHTML = `
-          <p>The derivative tells us how fast a function is changing.</p>
-          <div class="my-10 p-8 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl">
-            <p class="math text-3xl font-semibold">If \\( f(x) = x^2 \\), then \\( f'(x) = 2x \\)</p>
-          </div>
-          <p class="text-lg">At <span class="font-bold">x = 3</span>, the slope is <span class="font-bold text-purple-600">6</span>.</p>
-        `;
+      let html = '';
+
+      switch(topic) {
+        case 'numbers':
+          title.textContent = "Numbers & Counting";
+          html = `<p class="mb-6">In early classes, we learn to count objects, understand place value, and do basic addition & subtraction.</p>
+                  <p class="math text-2xl">Example: 456 + 278 = ?</p>
+                  <p class="mt-4 text-emerald-600 font-medium">Start with ones place and carry over when needed.</p>`;
+          break;
+        case 'shapes':
+          title.textContent = "Shapes & Patterns";
+          html = `<p>The sum of angles in a triangle is always <span class="font-bold">180°</span>.</p>
+                  <p class="math">Example: Equilateral triangle → all sides equal, all angles 60°.</p>`;
+          break;
+        case 'fractions':
+          title.textContent = "Fractions & Decimals";
+          html = `<p class="math">\\( \\frac{3}{4} \\) means 3 parts out of 4.</p>
+                  <p>Decimal: 0.75 is the same as \\( \\frac{3}{4} \\).</p>`;
+          break;
+        case 'measurement':
+          title.textContent = "Measurement & Money";
+          html = `<p>1 metre = 100 centimetres<br>1 rupee = 100 paise</p>`;
+          break;
+        case 'ratio':
+          title.textContent = "Ratio, Proportion & Percentages";
+          html = `<p>Ratio 2:3 means for every 2 parts of one thing, there are 3 parts of another.</p>
+                  <p class="math">50% = \\( \\frac{1}{2} \\)</p>`;
+          break;
+        case 'algebra':
+          title.textContent = "Basic Algebra";
+          html = `<p>An equation: \\( 2x + 3 = 11 \\)<br>Solution: \\( x = 4 \\)</p>`;
+          break;
+        case 'data':
+          title.textContent = "Data Handling";
+          html = `<p>Mean (average) = Sum of observations ÷ Number of observations</p>`;
+          break;
+        case 'geometry':
+          title.textContent = "Geometry Basics";
+          html = `<p>Vertically opposite angles are equal when two lines intersect.</p>`;
+          break;
+        case 'advanced-algebra':
+          title.textContent = "Advanced Algebra & Polynomials";
+          html = `<p>Quadratic equation: \\( ax^2 + bx + c = 0 \\)</p>`;
+          break;
+        case 'trig':
+          title.textContent = "Coordinate Geometry & Trigonometry";
+          html = `<p>\\(\\sin \\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}\\)</p>`;
+          break;
+        case 'calculus':
+          title.textContent = "Calculus Basics";
+          html = `<p>Derivative of \\( x^2 \\) is \\( 2x \\).</p>`;
+          break;
+        case 'probability':
+          title.textContent = "Probability & Statistics";
+          html = `<p>Probability of an event = \\( \\frac{\\text{favourable outcomes}}{\\text{total outcomes}} \\)</p>`;
+          break;
       }
+      content.innerHTML = html;
     }
 
     function closeModal() {
       document.getElementById('lessonModal').classList.add('hidden');
     }
 
-    // Simple practice checker
     function checkAnswer(q) {
       const feedback = document.getElementById(`feedback${q}`);
       if (q === 1) {
@@ -232,7 +329,7 @@
         if (ans.includes('2') && ans.includes('3')) {
           feedback.innerHTML = `<span class="text-emerald-600">Correct! x = 2 and x = 3</span>`;
         } else {
-          feedback.innerHTML = `<span class="text-red-600">Not quite. Try factoring: (x-2)(x-3)=0</span>`;
+          feedback.innerHTML = `<span class="text-red-600">Hint: Factorise as (x-2)(x-3)=0</span>`;
         }
       } else if (q === 2) {
         const ans = document.getElementById('answer2').value.trim();
@@ -244,7 +341,6 @@
       }
     }
 
-    // Close modal when clicking outside
     document.getElementById('lessonModal').addEventListener('click', function(e) {
       if (e.target === this) closeModal();
     });
