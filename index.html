@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathCentric • Learn Math Beautifully</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .math { font-size: 1.1em; }
+    .card-hover:hover { transform: translateY(-8px); transition: all 0.3s ease; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fas fa-square-root-alt text-3xl text-indigo-600"></i>
+        <h1 class="text-2xl font-bold text-indigo-700">MathCentric</h1>
+      </div>
+      <div class="flex gap-8 text-lg">
+        <a href="#home" class="hover:text-indigo-600 transition">Home</a>
+        <a href="#topics" class="hover:text-indigo-600 transition">Topics</a>
+        <a href="#practice" class="hover:text-indigo-600 transition">Practice</a>
+        <a href="#about" class="hover:text-indigo-600 transition">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-24">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 class="text-6xl font-bold mb-6">Welcome to MathCentric</h1>
+      <p class="text-2xl mb-10 text-indigo-100">Making Mathematics Clear, Fun, and Accessible for Everyone</p>
+      <a href="#topics" 
+         class="inline-block bg-white text-indigo-700 font-semibold text-xl px-10 py-4 rounded-full hover:bg-indigo-100 transition shadow-lg">
+        Start Learning Now
+      </a>
+    </div>
+  </section>
+
+  <!-- Topics Section -->
+  <section id="topics" class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="text-4xl font-bold text-center mb-12">Explore Topics</h2>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Algebra -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+        <div class="h-2 bg-gradient-to-r from-pink-500 to-rose-500"></div>
+        <div class="p-8">
+          <i class="fas fa-square-root-alt text-5xl text-pink-500 mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3">Algebra</h3>
+          <p class="text-gray-600 mb-6">Equations, inequalities, polynomials, and functions</p>
+          <button onclick="showLesson('algebra')" 
+                  class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-xl font-medium transition">
+            Start Algebra →
+          </button>
+        </div>
+      </div>
+
+      <!-- Geometry -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+        <div class="h-2 bg-gradient-to-r from-blue-500 to-cyan-500"></div>
+        <div class="p-8">
+          <i class="fas fa-draw-polygon text-5xl text-blue-500 mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3">Geometry</h3>
+          <p class="text-gray-600 mb-6">Shapes, angles, triangles, circles & proofs</p>
+          <button onclick="showLesson('geometry')" 
+                  class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl font-medium transition">
+            Explore Geometry →
+          </button>
+        </div>
+      </div>
+
+      <!-- Calculus -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+        <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+        <div class="p-8">
+          <i class="fas fa-chart-line text-5xl text-emerald-500 mb-4"></i>
+          <h3 class="text-2xl font-bold mb-3">Calculus</h3>
+          <p class="text-gray-600 mb-6">Limits, derivatives, integrals & applications</p>
+          <button onclick="showLesson('calculus')" 
+                  class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium transition">
+            Begin Calculus →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lesson Modal -->
+  <div id="lessonModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <div class="bg-white max-w-4xl w-full mx-4 rounded-3xl max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b px-8 py-5 flex justify-between items-center">
+        <h2 id="modalTitle" class="text-3xl font-bold"></h2>
+        <button onclick="closeModal()" class="text-3xl text-gray-400 hover:text-gray-600">×</button>
+      </div>
+      <div id="modalContent" class="p-10 text-lg leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Practice Section -->
+  <section id="practice" class="bg-gray-100 py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Quick Practice</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="bg-white p-10 rounded-3xl shadow">
+          <h3 class="text-2xl font-semibold mb-6">Solve: Quadratic Equation</h3>
+          <p class="math text-2xl mb-8">Solve for \( x \): \( x^2 - 5x + 6 = 0 \)</p>
+          <input id="answer1" type="text" placeholder="x = ..." 
+                 class="w-full border-2 border-gray-300 rounded-xl px-6 py-4 text-xl focus:outline-none focus:border-indigo-500">
+          <button onclick="checkAnswer(1)" 
+                  class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-medium">
+            Check Answer
+          </button>
+          <p id="feedback1" class="mt-4 text-center font-medium"></p>
+        </div>
+
+        <div class="bg-white p-10 rounded-3xl shadow">
+          <h3 class="text-2xl font-semibold mb-6">What is the value of π?</h3>
+          <p class="math text-2xl mb-8">Approximate to 4 decimal places</p>
+          <input id="answer2" type="text" placeholder="3.1416" 
+                 class="w-full border-2 border-gray-300 rounded-xl px-6 py-4 text-xl focus:outline-none focus:border-indigo-500">
+          <button onclick="checkAnswer(2)" 
+                  class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-medium">
+            Check Answer
+          </button>
+          <p id="feedback2" class="mt-4 text-center font-medium"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center">
+      <h2 class="text-4xl font-bold mb-6">About MathCentric</h2>
+      <p class="max-w-2xl mx-auto text-lg text-gray-600">
+        MathCentric is a free, interactive platform designed to make learning mathematics enjoyable and effective. 
+        Whether you're a student preparing for exams or someone who wants to rediscover the joy of math, 
+        we're here to help you every step of the way.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="text-2xl mb-4">Made with ❤️ for curious minds who love math</p>
+      <p class="text-gray-400">© 2026 MathCentric • Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script>
+    // MathJax configuration
+    MathJax = {
+      tex: { inlineMath: [['\( ', ' \)'], ['\\(', '\\)']] }
+    };
+
+    function showLesson(topic) {
+      const modal = document.getElementById('lessonModal');
+      const title = document.getElementById('modalTitle');
+      const content = document.getElementById('modalContent');
+
+      modal.classList.remove('hidden');
+
+      if (topic === 'algebra') {
+        title.textContent = "Algebra Basics";
+        content.innerHTML = `
+          <h3 class="text-2xl font-bold mb-6">What is an Equation?</h3>
+          <p class="mb-6">An equation is a mathematical statement that two expressions are equal.</p>
+          <div class="bg-gray-100 p-6 rounded-2xl my-8">
+            <p class="math">Example: \\( 2x + 3 = 11 \\)</p>
+          </div>
+          <p class="mb-6">To solve, subtract 3 from both sides:</p>
+          <p class="math mb-6">\\( 2x = 8 \\)</p>
+          <p class="mb-6">Then divide by 2:</p>
+          <p class="math text-2xl font-bold text-emerald-600">\\( x = 4 \\)</p>
+          
+          <h3 class="text-2xl font-bold mt-12 mb-6">Try this yourself</h3>
+          <p class="math">Solve: \\( 3x - 7 = 14 \\)</p>
+        `;
+      } 
+      else if (topic === 'geometry') {
+        title.textContent = "Geometry - Triangles";
+        content.innerHTML = `
+          <p class="mb-8">The sum of interior angles in any triangle is <span class="font-bold">180°</span>.</p>
+          <div class="grid grid-cols-3 gap-6 my-10">
+            <div class="text-center">
+              <p class="text-5xl">60°</p>
+              <p>Angle A</p>
+            </div>
+            <div class="text-center">
+              <p class="text-5xl">70°</p>
+              <p>Angle B</p>
+            </div>
+            <div class="text-center">
+              <p class="text-5xl font-bold text-emerald-600">50°</p>
+              <p>Angle C</p>
+            </div>
+          </div>
+          <p class="text-center text-xl font-medium">60° + 70° + 50° = 180° ✅</p>
+        `;
+      } 
+      else if (topic === 'calculus') {
+        title.textContent = "Introduction to Derivatives";
+        content.innerHTML = `
+          <p>The derivative tells us how fast a function is changing.</p>
+          <div class="my-10 p-8 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl">
+            <p class="math text-3xl font-semibold">If \\( f(x) = x^2 \\), then \\( f'(x) = 2x \\)</p>
+          </div>
+          <p class="text-lg">At <span class="font-bold">x = 3</span>, the slope is <span class="font-bold text-purple-600">6</span>.</p>
+        `;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('lessonModal').classList.add('hidden');
+    }
+
+    // Simple practice checker
+    function checkAnswer(q) {
+      const feedback = document.getElementById(`feedback${q}`);
+      if (q === 1) {
+        const ans = document.getElementById('answer1').value.trim();
+        if (ans.includes('2') && ans.includes('3')) {
+          feedback.innerHTML = `<span class="text-emerald-600">Correct! x = 2 and x = 3</span>`;
+        } else {
+          feedback.innerHTML = `<span class="text-red-600">Not quite. Try factoring: (x-2)(x-3)=0</span>`;
+        }
+      } else if (q === 2) {
+        const ans = document.getElementById('answer2').value.trim();
+        if (ans === "3.1416" || ans === "3.1415") {
+          feedback.innerHTML = `<span class="text-emerald-600">Great job!</span>`;
+        } else {
+          feedback.innerHTML = `<span class="text-red-600">Hint: π ≈ 3.1416</span>`;
+        }
+      }
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('lessonModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
